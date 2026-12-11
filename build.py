@@ -154,7 +154,7 @@ def match_html(b, mid, seeds):
             return f'<span class=lost>{lab}</span>'
         return lab
 
-    mid_txt = f"{sc[0]}–{sc[1]}" if sc else ("w/o" if w else "–")
+    mid_txt = f"{sc[0]}-{sc[1]}" if sc else ("w/o" if w else "–")
     cls = "m done" if w else "m"
     return (f'<li class="{cls}"><span class=p1>{side(a)}</span>'
             f'<span class=sc>{mid_txt}</span><span class=p2>{side(c)}</span></li>')
@@ -188,7 +188,10 @@ def session_html(b, s, seeds):
     else:
         n = sum(s["rounds"].values())
         body = f'<p class=tba>{n} matches · order of play not announced yet</p>'
-    return f'<div class=sess>{head}{body}</div>'
+    start = dt.datetime.fromisoformat(f"{s['date']}T{s['start_uk']}").replace(tzinfo=UK)
+    done = bool(s["matches"]) and all(b.winner(m) for m in s["matches"])
+    return (f'<div class=sess data-start="{start.astimezone(dt.timezone.utc):%Y-%m-%dT%H:%MZ}"'
+            f' data-done="{int(done)}">{head}{body}</div>')
 
 
 def build(now=None):
@@ -203,13 +206,10 @@ def build(now=None):
             print(f"warning: {mid} has a result but is not in any session in schedule.json", file=sys.stderr)
     seeds = draw["seeds"]
     now = now or dt.datetime.now(AMS)
-    today = now.date().isoformat()
 
     days = {}
     for s in sched["sessions"]:
         days.setdefault(s["date"], []).append(s)
-    upcoming = [d for d in sorted(days) if d >= today]
-    played = [d for d in sorted(days, reverse=True) if d < today]
 
     def day_html(d):
         return (f'<section class=day><h2>{day_label(d)}</h2>'
@@ -256,15 +256,50 @@ li.m{{display:grid;grid-template-columns:1fr 3.2em 1fr;gap:6px;padding:3px 0}}
 li.done .sc{{color:var(--fg);font-weight:600}}
 .lost{{color:var(--mut)}} .seed{{color:var(--mut);font-size:.8em}}
 .tba{{color:var(--mut);font-size:.9rem;margin:2px 0 8px}}
-details{{margin-top:30px}} summary{{cursor:pointer;font-weight:600;margin-bottom:14px}}
+[hidden]{{display:none!important}}
+nav.filters{{margin:0 0 20px}}
+nav.filters button{{font:inherit;font-size:.9rem;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:4px 14px;cursor:pointer}}
+nav.filters button::before{{content:'○ '}}
+nav.filters button[aria-pressed=true]{{background:var(--fg);color:var(--bg);border-color:var(--fg)}}
+nav.filters button[aria-pressed=true]::before{{content:'✓ '}}
+.sess.past h3{{opacity:.6}}
 </style></head><body><main>
 <h1>{html.escape(draw['title'])}</h1>
 <p class=sub>Alexandra Palace · times are Amsterdam time · updated {updated}</p>
 {f'<p class=champ>🏆 {html.escape(champion)} is world champion</p>' if champion else ''}
-{''.join(day_html(d) for d in upcoming)}
+<nav class=filters><button id=upcoming aria-pressed=true>Upcoming only</button></nav>
+<p id=none class=tba hidden>No more matches: the tournament is over. Switch off the filter to see all results.</p>
+{''.join(day_html(d) for d in sorted(days))}
 {''.join(pending)}
-{f'<details><summary>Played</summary>{"".join(day_html(d) for d in played)}</details>' if played else ''}
-</main></body></html>
+</main><script>
+(function(){{
+  var btn=document.getElementById('upcoming'), KEY='darts-upcoming', on=true;
+  try{{ if(localStorage.getItem(KEY)==='0') on=false; }}catch(e){{}}
+  // A session counts as played once all its results are in, or 4.5 hours after it started.
+  function apply(){{
+    var now=Date.now(), left=0;
+    btn.setAttribute('aria-pressed', on);
+    document.querySelectorAll('section.day').forEach(function(day){{
+      var shown=0;
+      day.querySelectorAll('.sess').forEach(function(s){{
+        var past=s.dataset.done==='1' || now>Date.parse(s.dataset.start)+4.5*3600e3;
+        s.classList.toggle('past', past);
+        s.hidden=on && past;
+        if(!s.hidden) shown++;
+        if(!past) left++;
+      }});
+      day.hidden=!shown;
+    }});
+    document.getElementById('none').hidden=!(on && !left);
+  }}
+  btn.addEventListener('click', function(){{
+    on=!on;
+    try{{ localStorage.setItem(KEY, on?'1':'0'); }}catch(e){{}}
+    apply();
+  }});
+  apply();
+}})();
+</script></body></html>
 """
     return page, []
 
