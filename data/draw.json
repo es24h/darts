@@ -1,0 +1,487 @@
+{
+ "title": "PDC World Darts Championship 2026/27",
+ "seeds": {
+  "Luke Littler": 1,
+  "Joe Cullen": 32,
+  "Chris Dobey": 16,
+  "Kevin Doets": 17,
+  "James Wade": 8,
+  "Cameron Menzies": 25,
+  "Nathan Aspinall": 9,
+  "Rob Cross": 24,
+  "Luke Humphries": 4,
+  "William O'Connor": 29,
+  "Josh Rock": 13,
+  "Jermaine Wattimena": 20,
+  "Jonny Clayton": 5,
+  "Andrew Gilding": 28,
+  "Martin Schindler": 12,
+  "Krzysztof Ratajski": 21,
+  "Gian van Veen": 2,
+  "Daryl Gurney": 31,
+  "Danny Noppert": 15,
+  "Gary Anderson": 18,
+  "Ross Smith": 7,
+  "Niels Zonneveld": 26,
+  "Stephen Bunting": 10,
+  "Dirk van Duijvenbode": 23,
+  "Gerwyn Price": 3,
+  "Niko Springer": 30,
+  "Ryan Searle": 14,
+  "Luke Woodhouse": 19,
+  "Michael van Gerwen": 6,
+  "Ryan Joyce": 27,
+  "Wessel Nijman": 11,
+  "Damon Heta": 22
+ },
+ "round1": [
+  {
+   "id": "R1-1",
+   "players": [
+    "Luke Littler",
+    "Christian Kist"
+   ]
+  },
+  {
+   "id": "R1-2",
+   "players": [
+    "Maik Kuivenhoven",
+    "Adam Sevada"
+   ]
+  },
+  {
+   "id": "R1-3",
+   "players": [
+    "Joe Cullen",
+    "Tommy Morris"
+   ]
+  },
+  {
+   "id": "R1-4",
+   "players": [
+    "Scott Williams",
+    "Jeffrey de Zwaan"
+   ]
+  },
+  {
+   "id": "R1-5",
+   "players": [
+    "Chris Dobey",
+    "Cor Dekker"
+   ]
+  },
+  {
+   "id": "R1-6",
+   "players": [
+    "Ian White",
+    "Kam Weng Cheng"
+   ]
+  },
+  {
+   "id": "R1-7",
+   "players": [
+    "Kevin Doets",
+    "Dawid Herberg"
+   ]
+  },
+  {
+   "id": "R1-8",
+   "players": [
+    "Connor Scutt",
+    "Carl Wilson"
+   ]
+  },
+  {
+   "id": "R1-9",
+   "players": [
+    "James Wade",
+    "Beau Greaves"
+   ]
+  },
+  {
+   "id": "R1-10",
+   "players": [
+    "Gabriel Clemens",
+    "Mal Cuming"
+   ]
+  },
+  {
+   "id": "R1-11",
+   "players": [
+    "Cameron Menzies",
+    "Jack Drayton"
+   ]
+  },
+  {
+   "id": "R1-12",
+   "players": [
+    "Jeffrey de Graaf",
+    "David Fidler"
+   ]
+  },
+  {
+   "id": "R1-13",
+   "players": [
+    "Nathan Aspinall",
+    "Jimmy van Schie"
+   ]
+  },
+  {
+   "id": "R1-14",
+   "players": [
+    "Callan Rydz",
+    "Kaya Baysal"
+   ]
+  },
+  {
+   "id": "R1-15",
+   "players": [
+    "Rob Cross",
+    "Derek Coulson"
+   ]
+  },
+  {
+   "id": "R1-16",
+   "players": [
+    "Ricardo Pietreczko",
+    "Daniel Klose"
+   ]
+  },
+  {
+   "id": "R1-17",
+   "players": [
+    "Luke Humphries",
+    "Owen Bates"
+   ]
+  },
+  {
+   "id": "R1-18",
+   "players": [
+    "Bradley Brooks",
+    "Paul Krohne"
+   ]
+  },
+  {
+   "id": "R1-19",
+   "players": [
+    "William O'Connor",
+    "Lihao Wen"
+   ]
+  },
+  {
+   "id": "R1-20",
+   "players": [
+    "Ritchie Edhouse",
+    "Darius Labanauskas"
+   ]
+  },
+  {
+   "id": "R1-21",
+   "players": [
+    "Josh Rock",
+    "Adam Gawlas"
+   ]
+  },
+  {
+   "id": "R1-22",
+   "players": [
+    "James Hurrell",
+    "Charlie Manby"
+   ]
+  },
+  {
+   "id": "R1-23",
+   "players": [
+    "Jermaine Wattimena",
+    "Jesus Salate"
+   ]
+  },
+  {
+   "id": "R1-24",
+   "players": [
+    "Ricky Evans",
+    "Darryl Pilgrim"
+   ]
+  },
+  {
+   "id": "R1-25",
+   "players": [
+    "Jonny Clayton",
+    "Joe Hunt"
+   ]
+  },
+  {
+   "id": "R1-26",
+   "players": [
+    "Cristo Reyes",
+    "Archie Self"
+   ]
+  },
+  {
+   "id": "R1-27",
+   "players": [
+    "Andrew Gilding",
+    "Lok Yin Lee"
+   ]
+  },
+  {
+   "id": "R1-28",
+   "players": [
+    "Kim Huybrechts",
+    "Haruki Muramatsu"
+   ]
+  },
+  {
+   "id": "R1-29",
+   "players": [
+    "Martin Schindler",
+    "Mario Vandenbogaerde"
+   ]
+  },
+  {
+   "id": "R1-30",
+   "players": [
+    "Karel Sedlacek",
+    "David Munyua"
+   ]
+  },
+  {
+   "id": "R1-31",
+   "players": [
+    "Krzysztof Ratajski",
+    "Jim Long"
+   ]
+  },
+  {
+   "id": "R1-32",
+   "players": [
+    "Sebastian Bialecki",
+    "Christian Perez"
+   ]
+  },
+  {
+   "id": "R1-33",
+   "players": [
+    "Gian van Veen",
+    "Fred Krueger"
+   ]
+  },
+  {
+   "id": "R1-34",
+   "players": [
+    "Peter Wright",
+    "Henry Coates"
+   ]
+  },
+  {
+   "id": "R1-35",
+   "players": [
+    "Daryl Gurney",
+    "Andras Borbely"
+   ]
+  },
+  {
+   "id": "R1-36",
+   "players": [
+    "Mensur Suljovic",
+    "Stef Kosters"
+   ]
+  },
+  {
+   "id": "R1-37",
+   "players": [
+    "Danny Noppert",
+    "Brayden Hall"
+   ]
+  },
+  {
+   "id": "R1-38",
+   "players": [
+    "Justin Hood",
+    "Daniel Larsson"
+   ]
+  },
+  {
+   "id": "R1-39",
+   "players": [
+    "Gary Anderson",
+    "Jurjen van der Velde"
+   ]
+  },
+  {
+   "id": "R1-40",
+   "players": [
+    "Michael Smith",
+    "Brody Klinge"
+   ]
+  },
+  {
+   "id": "R1-41",
+   "players": [
+    "Ross Smith",
+    "Rusty-Jake Rodriguez"
+   ]
+  },
+  {
+   "id": "R1-42",
+   "players": [
+    "Rob Owen",
+    "David Cameron"
+   ]
+  },
+  {
+   "id": "R1-43",
+   "players": [
+    "Niels Zonneveld",
+    "Gary Mawson"
+   ]
+  },
+  {
+   "id": "R1-44",
+   "players": [
+    "Madars Razma",
+    "Paolo Nebrida"
+   ]
+  },
+  {
+   "id": "R1-45",
+   "players": [
+    "Stephen Bunting",
+    "Motomu Sakai"
+   ]
+  },
+  {
+   "id": "R1-46",
+   "players": [
+    "Lukas Wenig",
+    "Vicky Pruim"
+   ]
+  },
+  {
+   "id": "R1-47",
+   "players": [
+    "Dirk van Duijvenbode",
+    "Rudie van Staden"
+   ]
+  },
+  {
+   "id": "R1-48",
+   "players": [
+    "Raymond van Barneveld",
+    "Gemma Hayter"
+   ]
+  },
+  {
+   "id": "R1-49",
+   "players": [
+    "Gerwyn Price",
+    "Raymond Smith"
+   ]
+  },
+  {
+   "id": "R1-50",
+   "players": [
+    "Alan Soutar",
+    "Alexander Merkx"
+   ]
+  },
+  {
+   "id": "R1-51",
+   "players": [
+    "Niko Springer",
+    "Tom Bissell"
+   ]
+  },
+  {
+   "id": "R1-52",
+   "players": [
+    "Brendan Dolan",
+    "Ryuta Arihara"
+   ]
+  },
+  {
+   "id": "R1-53",
+   "players": [
+    "Ryan Searle",
+    "Tom Sykes"
+   ]
+  },
+  {
+   "id": "R1-54",
+   "players": [
+    "Mickey Mansell",
+    "Cam Crabtree"
+   ]
+  },
+  {
+   "id": "R1-55",
+   "players": [
+    "Luke Woodhouse",
+    "Ben Robb"
+   ]
+  },
+  {
+   "id": "R1-56",
+   "players": [
+    "Richard Veenstra",
+    "Man Lok Leung"
+   ]
+  },
+  {
+   "id": "R1-57",
+   "players": [
+    "Michael van Gerwen",
+    "Jose Marques"
+   ]
+  },
+  {
+   "id": "R1-58",
+   "players": [
+    "Keane Barry",
+    "Fallon Sherrock"
+   ]
+  },
+  {
+   "id": "R1-59",
+   "players": [
+    "Ryan Joyce",
+    "Leon Weber"
+   ]
+  },
+  {
+   "id": "R1-60",
+   "players": [
+    "Mike De Decker",
+    "Nitin Kumar"
+   ]
+  },
+  {
+   "id": "R1-61",
+   "players": [
+    "Wessel Nijman",
+    "Jamai van den Herik"
+   ]
+  },
+  {
+   "id": "R1-62",
+   "players": [
+    "Max Hopp",
+    "Greg Ritchie"
+   ]
+  },
+  {
+   "id": "R1-63",
+   "players": [
+    "Damon Heta",
+    "Anton Ostlund"
+   ]
+  },
+  {
+   "id": "R1-64",
+   "players": [
+    "Dave Chisnall",
+    "Lisa Ashton"
+   ]
+  }
+ ]
+}
