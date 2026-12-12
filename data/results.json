@@ -1,4 +1,9 @@
 {
  "_note": "Match id -> score as 'a-b' in sets, first number for the player listed first (top of the bracket). Use 'w/o:Name' for a walkover.",
- "results": {}
+ "results": {
+  "R1-3": "3-1",
+  "R1-62": "3-2",
+  "R1-1": "3-0",
+  "R1-12": "3-0"
+ }
 }
