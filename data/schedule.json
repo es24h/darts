@@ -257,7 +257,12 @@
    "date": "2026-12-21",
    "session": "afternoon",
    "start_uk": "12:30",
-   "matches": [],
+   "matches": [
+    "R2-10",
+    "R2-16",
+    "R2-11",
+    "R2-8"
+   ],
    "rounds": {
     "R2": 4
    }
@@ -266,7 +271,12 @@
    "date": "2026-12-21",
    "session": "evening",
    "start_uk": "19:00",
-   "matches": [],
+   "matches": [
+    "R2-15",
+    "R2-13",
+    "R2-9",
+    "R2-7"
+   ],
    "rounds": {
     "R2": 4
    }
