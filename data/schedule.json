@@ -367,7 +367,11 @@
    "date": "2026-12-28",
    "session": "afternoon",
    "start_uk": "12:30",
-   "matches": [],
+   "matches": [
+    "R3-13",
+    "R3-7",
+    "R3-10"
+   ],
    "rounds": {
     "R3": 3
    }
@@ -376,7 +380,11 @@
    "date": "2026-12-28",
    "session": "evening",
    "start_uk": "19:00",
-   "matches": [],
+   "matches": [
+    "R3-11",
+    "R3-5",
+    "R3-9"
+   ],
    "rounds": {
     "R3": 3
    }
@@ -385,7 +393,11 @@
    "date": "2026-12-29",
    "session": "afternoon",
    "start_uk": "12:30",
-   "matches": [],
+   "matches": [
+    "R3-14",
+    "R3-16",
+    "R3-12"
+   ],
    "rounds": {
     "R3": 3
    }
