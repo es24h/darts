@@ -10,6 +10,12 @@ Match ids: R1-1..64, R2-1..32, R3-1..16, R4-1..8, QF-1..4, SF-1..2, F-1.
 Match k of a round is played between the winners of matches 2k-1 and 2k of the
 round before (R2-1 = winner R1-1 v winner R1-2, and so on).
 
+Sessions with more than one round (e.g. 1 x R3 + 2 x R4): the earlier round is
+always played first. 'matches' may therefore list just the earlier round(s) while
+the rest is unannounced. If even those are missing, the build fills them in by
+itself once the only ties of that round without a session must be the ones here.
+The later round then shows "order of play not announced yet".
+
 Usage:
     python build.py          # validate data and write docs/index.html
     python build.py --check  # validate only
@@ -128,9 +134,34 @@ def check_schedule(sched):
                     errors.append(f"{m} is in two sessions: {seen[m]} and {where}")
                 seen[m] = where
                 got[rnd(m)] = got.get(rnd(m), 0) + 1
-            if got != s["rounds"]:
+            # Mixed sessions may list only their complete earlier round(s) so far.
+            order = sorted(s["rounds"], key=ROUNDS.index)
+            allowed = [{r: s["rounds"][r] for r in order[:i]} for i in range(1, len(order) + 1)]
+            if got not in allowed:
                 errors.append(f"{where}: matches {s['matches']} do not fit rounds {s['rounds']}")
     return errors
+
+
+def infer_earlier_rounds(sched):
+    """Fill in the earlier round(s) of mixed sessions where the ties are certain.
+
+    A round's ties are certain when this is the only session still missing ties
+    of that round, and exactly as many ties are left as the session needs. The
+    last round of a session is never filled in: its order has to be announced.
+    """
+    def missing(s, r):
+        return s["rounds"].get(r, 0) - sum(rnd(m) == r for m in s["matches"])
+
+    for s in sched["sessions"]:
+        for r in sorted(s["rounds"], key=ROUNDS.index)[:-1]:
+            need = missing(s, r)
+            if not need:
+                continue
+            placed = {m for t in sched["sessions"] for m in t["matches"]}
+            left = [f"{r}-{k}" for k in range(1, SIZE[r] + 1) if f"{r}-{k}" not in placed]
+            if len(left) != need or any(missing(t, r) for t in sched["sessions"] if t is not s):
+                break
+            s["matches"] = s["matches"] + left
 
 
 def side_label(players):
@@ -183,13 +214,19 @@ def session_html(b, s, seeds):
     when = "Afternoon" if s["session"] == "afternoon" else "Evening"
     head = (f'<h3>{when} <span class=t>{ams_time(s["date"], s["start_uk"])}</span>'
             f' <span class=r>{html.escape(rounds_label(s["rounds"]))}</span></h3>')
+    body = ""
     if s["matches"]:
         body = "<ul>" + "".join(match_html(b, m, seeds) for m in s["matches"]) + "</ul>"
-    else:
-        n = sum(s["rounds"].values())
-        body = f'<p class=tba>{n} matches · order of play not announced yet</p>'
+    listed = {rnd(m) for m in s["matches"]}
+    rest = {r: n for r, n in s["rounds"].items() if r not in listed}
+    if rest:
+        n = sum(rest.values())
+        what = f"{n} {'match' if n == 1 else 'matches'}"
+        if listed:
+            what = " + ".join(f"{k} × {NAME[r]}" for r, k in rest.items())
+        body += f'<p class=tba>{what} · order of play not announced yet</p>'
     start = dt.datetime.fromisoformat(f"{s['date']}T{s['start_uk']}").replace(tzinfo=UK)
-    done = bool(s["matches"]) and all(b.winner(m) for m in s["matches"])
+    done = not rest and all(b.winner(m) for m in s["matches"])
     return (f'<div class=sess data-start="{start.astimezone(dt.timezone.utc):%Y-%m-%dT%H:%MZ}"'
             f' data-done="{int(done)}">{head}{body}</div>')
 
@@ -200,6 +237,7 @@ def build(now=None):
     errors = b.errors + check_schedule(sched)
     if errors:
         return None, errors
+    infer_earlier_rounds(sched)
     placed_all = {m for s in sched["sessions"] for m in s["matches"]}
     for mid in res["results"]:
         if mid not in placed_all:
