@@ -446,7 +446,10 @@
    "date": "2027-01-01",
    "session": "afternoon",
    "start_uk": "12:30",
-   "matches": [],
+   "matches": [
+    "QF-4",
+    "QF-3"
+   ],
    "rounds": {
     "QF": 2
    }
@@ -455,7 +458,10 @@
    "date": "2027-01-01",
    "session": "evening",
    "start_uk": "19:00",
-   "matches": [],
+   "matches": [
+    "QF-2",
+    "QF-1"
+   ],
    "rounds": {
     "QF": 2
    }
